@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:models="clr-namespace:MatrixIPSearchTool.Models">
+
+    <DataTemplate x:Key="DeviceTypeCameraTemplate">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="📷" FontSize="13" Margin="0,0,4,0"/>
+            <TextBlock Text="Camera" Foreground="{DynamicResource TextPrimary}" FontSize="12"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DeviceTypeNVRTemplate">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="🖥" FontSize="13" Margin="0,0,4,0"/>
+            <TextBlock Text="NVR" Foreground="{DynamicResource TextPrimary}" FontSize="12"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DeviceTypeUnknownTemplate">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="❓" FontSize="13" Margin="0,0,4,0"/>
+            <TextBlock Text="Unknown" Foreground="{DynamicResource TextMuted}" FontSize="12"/>
+        </StackPanel>
+    </DataTemplate>
+
+</ResourceDictionary>

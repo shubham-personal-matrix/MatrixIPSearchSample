@@ -1,0 +1,98 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="AppBackground.Color">#1E1E1E</Color>
+    <SolidColorBrush x:Key="AppBackground" Color="{StaticResource AppBackground.Color}"/>
+
+    <Color x:Key="PanelBackground.Color">#252526</Color>
+    <SolidColorBrush x:Key="PanelBackground" Color="{StaticResource PanelBackground.Color}"/>
+
+    <Color x:Key="HeaderBackground.Color">#2D2D30</Color>
+    <SolidColorBrush x:Key="HeaderBackground" Color="{StaticResource HeaderBackground.Color}"/>
+
+    <Color x:Key="TitleBarBackground.Color">#323233</Color>
+    <SolidColorBrush x:Key="TitleBarBackground" Color="{StaticResource TitleBarBackground.Color}"/>
+
+    <Color x:Key="ControlBackground.Color">#3C3C3C</Color>
+    <SolidColorBrush x:Key="ControlBackground" Color="{StaticResource ControlBackground.Color}"/>
+
+    <Color x:Key="ControlHoverBackground.Color">#505050</Color>
+    <SolidColorBrush x:Key="ControlHoverBackground" Color="{StaticResource ControlHoverBackground.Color}"/>
+
+    <Color x:Key="BorderSubtle.Color">#2D2D2D</Color>
+    <SolidColorBrush x:Key="BorderSubtle" Color="{StaticResource BorderSubtle.Color}"/>
+
+    <Color x:Key="BorderNormal.Color">#3C3C3C</Color>
+    <SolidColorBrush x:Key="BorderNormal" Color="{StaticResource BorderNormal.Color}"/>
+
+    <Color x:Key="BorderStrong.Color">#555555</Color>
+    <SolidColorBrush x:Key="BorderStrong" Color="{StaticResource BorderStrong.Color}"/>
+
+    <Color x:Key="TextPrimary.Color">#CCCCCC</Color>
+    <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimary.Color}"/>
+
+    <Color x:Key="TextSecondary.Color">#AAAAAA</Color>
+    <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondary.Color}"/>
+
+    <Color x:Key="TextMuted.Color">#888888</Color>
+    <SolidColorBrush x:Key="TextMuted" Color="{StaticResource TextMuted.Color}"/>
+
+    <Color x:Key="TextHeader.Color">#E0E0E0</Color>
+    <SolidColorBrush x:Key="TextHeader" Color="{StaticResource TextHeader.Color}"/>
+
+    <Color x:Key="TextAccent.Color">#4FC1FF</Color>
+    <SolidColorBrush x:Key="TextAccent" Color="{StaticResource TextAccent.Color}"/>
+
+    <Color x:Key="Accent.Color">#0078D4</Color>
+    <SolidColorBrush x:Key="Accent" Color="{StaticResource Accent.Color}"/>
+
+    <Color x:Key="AccentHover.Color">#1A86D9</Color>
+    <SolidColorBrush x:Key="AccentHover" Color="{StaticResource AccentHover.Color}"/>
+
+    <Color x:Key="StatusOnline.Color">#4EC948</Color>
+    <SolidColorBrush x:Key="StatusOnline" Color="{StaticResource StatusOnline.Color}"/>
+
+    <Color x:Key="StatusUninitialized.Color">#FFB900</Color>
+    <SolidColorBrush x:Key="StatusUninitialized" Color="{StaticResource StatusUninitialized.Color}"/>
+
+    <Color x:Key="RowSelected.Color">#0E3A5C</Color>
+    <SolidColorBrush x:Key="RowSelected" Color="{StaticResource RowSelected.Color}"/>
+
+    <Color x:Key="RowHover.Color">#2A2D2E</Color>
+    <SolidColorBrush x:Key="RowHover" Color="{StaticResource RowHover.Color}"/>
+
+    <Color x:Key="RowOdd.Color">#1E1E1E</Color>
+    <SolidColorBrush x:Key="RowOdd" Color="{StaticResource RowOdd.Color}"/>
+
+    <Color x:Key="RowEven.Color">#252526</Color>
+    <SolidColorBrush x:Key="RowEven" Color="{StaticResource RowEven.Color}"/>
+
+    <SolidColorBrush x:Key="BannerWarningBackground">#3A3000</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerWarningBorder">#FFB900</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerWarningText">#FFD966</SolidColorBrush>
+
+    <SolidColorBrush x:Key="BannerErrorBackground">#3A0000</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerErrorBorder">#E81123</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerErrorText">#FF6B6B</SolidColorBrush>
+
+    <SolidColorBrush x:Key="BannerSuccessBackground">#003A00</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerSuccessBorder">#4EC948</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerSuccessText">#7AE077</SolidColorBrush>
+
+    <SolidColorBrush x:Key="BannerInfoBackground">#1A3A5C</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerInfoBorder">#4FC1FF</SolidColorBrush>
+    <SolidColorBrush x:Key="BannerInfoText">#8AD4FF</SolidColorBrush>
+
+    <SolidColorBrush x:Key="StatusBarBackground">#007ACC</SolidColorBrush>
+    <SolidColorBrush x:Key="StatusBarText">#FFFFFF</SolidColorBrush>
+
+    <SolidColorBrush x:Key="WindowControlHover">#3E3E3E</SolidColorBrush>
+    <SolidColorBrush x:Key="WindowControlClose">#E81123</SolidColorBrush>
+
+    <SolidColorBrush x:Key="ValidationError">#E81123</SolidColorBrush>
+    <SolidColorBrush x:Key="ValidationErrorText">#FF6B6B</SolidColorBrush>
+    <SolidColorBrush x:Key="ValidationWarningText">#FFD966</SolidColorBrush>
+
+    <SolidColorBrush x:Key="ModalOverlay">#8C000000</SolidColorBrush>
+
+</ResourceDictionary>

@@ -1,0 +1,165 @@
+<Window x:Class="MatrixIPSearchTool.Views.Dialogs.FirmwareUpgradeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:b="clr-namespace:MatrixIPSearchTool.Behaviors"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        ResizeMode="NoResize"
+        Background="{DynamicResource HeaderBackground}"
+        Width="600" Height="560"
+        WindowStartupLocation="CenterOwner">
+    <Border BorderBrush="{DynamicResource BorderNormal}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{DynamicResource TitleBarBackground}"
+                    BorderBrush="{DynamicResource BorderNormal}" BorderThickness="0,0,0,1" Padding="18,0">
+                <Grid>
+                    <TextBlock Text="Firmware Upgrade" Style="{StaticResource DialogTitleStyle}"
+                               VerticalAlignment="Center" FontSize="14"/>
+                    <Button Style="{StaticResource IconButtonStyle}" HorizontalAlignment="Right"
+                            Command="{Binding CancelCommand}">
+                        <TextBlock Text="&#x2715;" FontSize="12"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Body -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="18,16,18,8">
+
+                    <!-- File Picker -->
+                    <TextBlock Text="FIRMWARE FILE" Style="{StaticResource FieldLabelStyle}"/>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="{DynamicResource ControlBackground}"
+                                BorderBrush="{DynamicResource BorderNormal}" BorderThickness="1" CornerRadius="3"
+                                Height="30" Padding="8,0">
+                            <TextBlock Text="{Binding FirmwareFileName}" FontSize="12"
+                                       Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                        </Border>
+                        <Button Grid.Column="1" Content="Browse..." Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding BrowseFirmwareCommand}" Margin="6,0,0,0" Height="30"/>
+                        <Button Grid.Column="2" Content="&#x2715;" Style="{StaticResource IconButtonStyle}"
+                                Command="{Binding ClearFirmwareCommand}" Margin="4,0,0,0"
+                                Visibility="{Binding HasFirmwareFile, Converter={StaticResource BoolToVisibility}}"/>
+                    </Grid>
+
+                    <!-- Device list (pre-upgrade) -->
+                    <TextBlock Text="SELECTED DEVICES" Style="{StaticResource FieldLabelStyle}"/>
+                    <DataGrid ItemsSource="{Binding UpgradeItems}"
+                              Style="{StaticResource DeviceDataGridStyle}"
+                              IsReadOnly="True" MaxHeight="180" Margin="0,0,0,14"
+                              Visibility="{Binding IsUpgrading, Converter={StaticResource InverseBoolToVisibility}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Device" Binding="{Binding Device.Name}" Width="*"/>
+                            <DataGridTextColumn Header="IP" Binding="{Binding Device.IpAddress}" Width="130"/>
+                            <DataGridTextColumn Header="Model" Binding="{Binding Device.Model}" Width="100"/>
+                            <DataGridTextColumn Header="Current FW" Binding="{Binding Device.FirmwareVersion}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Progress table (during/after upgrade) -->
+                    <TextBlock Text="UPGRADE PROGRESS" Style="{StaticResource FieldLabelStyle}"
+                               Visibility="{Binding IsUpgrading, Converter={StaticResource BoolToVisibility}}"/>
+                    <DataGrid ItemsSource="{Binding UpgradeItems}"
+                              Style="{StaticResource DeviceDataGridStyle}"
+                              IsReadOnly="True" MaxHeight="180" Margin="0,0,0,14"
+                              Visibility="{Binding IsUpgrading, Converter={StaticResource BoolToVisibility}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Device" Binding="{Binding Device.Name}" Width="*"/>
+                            <DataGridTextColumn Header="IP" Binding="{Binding Device.IpAddress}" Width="130"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="120"/>
+                            <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Admin password -->
+                    <TextBlock Text="ADMIN PASSWORD" Style="{StaticResource FieldLabelStyle}"/>
+                    <PasswordBox Style="{StaticResource DarkPasswordBoxStyle}" Margin="0,0,0,4"
+                                 IsEnabled="{Binding IsUpgrading, Converter={StaticResource InverseBool}}">
+                        <i:Interaction.Behaviors>
+                            <b:PasswordBoxBindingBehavior Password="{Binding AdminPassword, Mode=TwoWay}"/>
+                        </i:Interaction.Behaviors>
+                    </PasswordBox>
+
+                    <!-- Auth error banner -->
+                    <Border Visibility="{Binding HasAuthError, Converter={StaticResource BoolToVisibility}}"
+                            Background="{DynamicResource BannerErrorBackground}"
+                            BorderBrush="{DynamicResource BannerErrorBorder}"
+                            BorderThickness="1" CornerRadius="3" Padding="8,6" Margin="0,4,0,10">
+                        <TextBlock Text="{Binding AuthError}" FontSize="11"
+                                   Foreground="{DynamicResource BannerErrorText}"/>
+                    </Border>
+
+                    <!-- Same credentials -->
+                    <CheckBox IsChecked="{Binding UseSameCredentials}"
+                              Style="{StaticResource DarkCheckBoxStyle}" Margin="0,8,0,14">
+                        <TextBlock Text="Use same credentials for all devices" FontSize="12"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </CheckBox>
+
+                    <!-- Summary -->
+                    <TextBlock Text="{Binding SummaryText}" FontSize="13"
+                               Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"
+                               Visibility="{Binding IsComplete, Converter={StaticResource BoolToVisibility}}"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" BorderBrush="{DynamicResource BorderNormal}" BorderThickness="0,1,0,0" Padding="18,12">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Close" Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding CancelCommand}"
+                            IsEnabled="{Binding CanClose}"/>
+                    <Button Content="Upgrade" Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding UpgradeCommand}"
+                            IsEnabled="{Binding HasFirmwareFile}"
+                            Margin="8,0,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Reboot Warning Overlay -->
+            <Border Grid.RowSpan="3"
+                    Background="{DynamicResource ModalOverlay}"
+                    Visibility="{Binding ShowRebootWarning, Converter={StaticResource BoolToVisibility}}">
+                <Border Background="{DynamicResource HeaderBackground}"
+                        BorderBrush="{DynamicResource BannerWarningBorder}"
+                        BorderThickness="1" CornerRadius="6"
+                        Width="420" Padding="20"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel>
+                        <TextBlock Text="&#x26A0;" FontSize="32" Margin="0,0,0,10"/>
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource BannerWarningText}"
+                                   Margin="0,0,0,8">Confirm Firmware Upgrade</TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="13"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,0,0,16">
+                            Proceeding will upload the firmware and reboot all selected devices.
+                            Devices will be temporarily offline. Do not power off during upgrade.
+                        </TextBlock>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Cancel" Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{Binding CancelRebootCommand}"/>
+                            <Button Content="Proceed" Style="{StaticResource PrimaryButtonStyle}"
+                                    Command="{Binding ConfirmRebootCommand}"
+                                    Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

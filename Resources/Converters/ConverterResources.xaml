@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:MatrixIPSearchTool.Converters">
+
+    <converters:BoolToVisibilityConverter         x:Key="BoolToVisibility"/>
+    <converters:InverseBoolToVisibilityConverter  x:Key="InverseBoolToVisibility"/>
+    <converters:BoolToWidthConverter              x:Key="BoolToWidth" TrueWidth="380" FalseWidth="0"/>
+    <converters:DeviceStatusToBrushConverter      x:Key="StatusToBrush"/>
+    <converters:PasswordStrengthToColorConverter  x:Key="StrengthToColor"/>
+    <converters:NullOrEmptyToVisibilityConverter  x:Key="NullOrEmptyToVisibility"/>
+    <converters:InverseBoolConverter              x:Key="InverseBool"/>
+    <converters:DeviceTypeToStringConverter       x:Key="DeviceTypeToString"/>
+    <converters:IntToVisibilityConverter          x:Key="IntToVisibility"/>
+
+</ResourceDictionary>

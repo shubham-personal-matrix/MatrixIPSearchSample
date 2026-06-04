@@ -1,0 +1,104 @@
+<UserControl x:Class="MatrixIPSearchTool.Views.UserControls.DeviceDataGridControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DataGrid x:Name="DeviceGrid"
+              ItemsSource="{Binding DevicesView}"
+              Style="{StaticResource DeviceDataGridStyle}"
+              SelectionChanged="DeviceGrid_SelectionChanged">
+
+        <DataGrid.Columns>
+
+            <!-- Status dot + label -->
+            <DataGridTemplateColumn Header="Status" Width="110" SortMemberPath="Status">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="8" Height="8" Margin="0,0,6,0"
+                                     Fill="{Binding Status, Converter={StaticResource StatusToBrush}}"/>
+                            <TextBlock Text="{Binding Status}" FontSize="11"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <!-- IP Address -->
+            <DataGridTextColumn Header="IP Address"  Binding="{Binding IpAddress}"  Width="130"/>
+
+            <!-- MAC Address (monospace) -->
+            <DataGridTemplateColumn Header="MAC Address" Width="150" SortMemberPath="MacAddress">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding MacAddress}" FontFamily="Consolas" FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"/>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <!-- Name (accent color) -->
+            <DataGridTemplateColumn Header="Name" Width="190" SortMemberPath="Name">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}" FontSize="12"
+                                   Foreground="{DynamicResource TextAccent}"
+                                   FontWeight="Medium" VerticalAlignment="Center"/>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <!-- Manufacturer / Brand -->
+            <DataGridTextColumn Header="Brand"    Binding="{Binding BrandName}"       Width="110"/>
+
+            <!-- Model -->
+            <DataGridTextColumn Header="Model"    Binding="{Binding Model}"           Width="120"/>
+
+            <!-- Type -->
+            <DataGridTemplateColumn Header="Type" Width="90" SortMemberPath="Type">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Type, Converter={StaticResource DeviceTypeToString}}"
+                                   FontSize="12" Foreground="{DynamicResource TextPrimary}"
+                                   VerticalAlignment="Center"/>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <!-- Firmware Version -->
+            <DataGridTextColumn Header="Firmware"       Binding="{Binding FirmwareVersion}" Width="110"/>
+
+            <!-- Serial Number (monospace, muted) -->
+            <DataGridTemplateColumn Header="Serial No." Width="160" SortMemberPath="SerialNumber">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding SerialNumber}" FontFamily="Consolas" FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"/>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <!-- Subnet Mask -->
+            <DataGridTextColumn Header="Subnet Mask"    Binding="{Binding SubnetMask}"  Width="120"/>
+
+            <!-- Gateway -->
+            <DataGridTextColumn Header="Gateway"        Binding="{Binding Gateway}"     Width="120"/>
+
+            <!-- HTTP Port -->
+            <DataGridTextColumn Header="HTTP Port"      Binding="{Binding HttpPort}"    Width="75"/>
+
+            <!-- SDK Port -->
+            <DataGridTextColumn Header="SDK Port"       Binding="{Binding SdkPort}"     Width="75"/>
+
+            <!-- DHCP -->
+            <DataGridTemplateColumn Header="DHCP" Width="55" SortMemberPath="IsDhcp">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding IsDhcp}" FontSize="11"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   VerticalAlignment="Center"/>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+        </DataGrid.Columns>
+    </DataGrid>
+</UserControl>

@@ -1,0 +1,127 @@
+<UserControl x:Class="MatrixIPSearchTool.Views.UserControls.NetworkPanelControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="clr-namespace:MatrixIPSearchTool.Behaviors"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
+    <Border Background="{DynamicResource PanelBackground}"
+            BorderBrush="{DynamicResource BorderNormal}"
+            BorderThickness="1,0,0,0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Panel Header -->
+            <Border Grid.Row="0" Background="{DynamicResource HeaderBackground}"
+                    BorderBrush="{DynamicResource BorderNormal}" BorderThickness="0,0,0,1"
+                    Padding="16,10">
+                <Grid>
+                    <TextBlock Text="{Binding PanelTitle}"
+                               FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextHeader}"
+                               VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource IconButtonStyle}"
+                            Command="{Binding CloseCommand}"
+                            HorizontalAlignment="Right">
+                        <TextBlock Text="&#x2715;" FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Form Content -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16,16,16,8">
+
+                    <!-- Bulk mode notice -->
+                    <Border Visibility="{Binding IsBulkMode, Converter={StaticResource BoolToVisibility}}"
+                            Background="{DynamicResource BannerInfoBackground}"
+                            BorderBrush="{DynamicResource BannerInfoBorder}"
+                            BorderThickness="1" CornerRadius="3" Padding="10,8" Margin="0,0,0,14">
+                        <TextBlock Text="Bulk mode: IP field disabled. All other settings apply to all selected devices."
+                                   FontSize="11" Foreground="{DynamicResource BannerInfoText}" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <!-- DHCP Toggle -->
+                    <TextBlock Text="ADDRESS MODE" Style="{StaticResource FieldLabelStyle}"/>
+                    <CheckBox Style="{StaticResource DarkCheckBoxStyle}"
+                              IsChecked="{Binding IsDhcp}"
+                              Margin="0,0,0,14">
+                        <TextBlock Text="Use DHCP (automatic)" FontSize="12"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </CheckBox>
+
+                    <!-- IP Address -->
+                    <TextBlock Text="IP ADDRESS" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                             Text="{Binding IpAddress, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding IsStaticEnabled}"
+                             Margin="0,0,0,14"/>
+
+                    <!-- Subnet Mask -->
+                    <TextBlock Text="SUBNET MASK" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                             Text="{Binding SubnetMask, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding IsStaticEnabled}"
+                             Margin="0,0,0,14"/>
+
+                    <!-- Gateway -->
+                    <TextBlock Text="DEFAULT GATEWAY" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                             Text="{Binding Gateway, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding IsStaticEnabled}"
+                             Margin="0,0,0,14"/>
+
+                    <!-- PRIMARY DNS -->
+                    <TextBlock Text="PRIMARY DNS (OPTIONAL)" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                             Text="{Binding PrimaryDns, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,14"/>
+
+                    <!-- SECONDARY DNS -->
+                    <TextBlock Text="SECONDARY DNS (OPTIONAL)" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                             Text="{Binding SecondaryDns, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,14"/>
+
+                    <!-- Separator -->
+                    <Border Height="1" Background="{DynamicResource BorderSubtle}" Margin="0,0,0,14"/>
+
+                    <!-- Admin Password -->
+                    <TextBlock Text="ADMIN PASSWORD" Style="{StaticResource FieldLabelStyle}"/>
+                    <PasswordBox Style="{StaticResource DarkPasswordBoxStyle}" Margin="0,0,0,4">
+                        <i:Interaction.Behaviors>
+                            <b:PasswordBoxBindingBehavior Password="{Binding AdminPassword, Mode=TwoWay}"/>
+                        </i:Interaction.Behaviors>
+                    </PasswordBox>
+                    <TextBlock Text="Required to apply changes."
+                               FontSize="11" Foreground="{DynamicResource TextMuted}"
+                               Margin="0,0,0,14"/>
+
+                    <!-- Progress indicator -->
+                    <Border Background="{DynamicResource BannerInfoBackground}"
+                            BorderBrush="{DynamicResource BannerInfoBorder}"
+                            BorderThickness="1" CornerRadius="3" Padding="10,8"
+                            Visibility="{Binding IsApplying, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Applying configuration..." FontSize="11"
+                                   Foreground="{DynamicResource BannerInfoText}"/>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" BorderBrush="{DynamicResource BorderNormal}" BorderThickness="0,1,0,0" Padding="16,10">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel" Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding CloseCommand}"/>
+                    <Button Content="Apply" Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding ApplyCommand}"
+                            Margin="8,0,0,0"
+                            IsEnabled="{Binding IsApplying, Converter={StaticResource InverseBool}}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

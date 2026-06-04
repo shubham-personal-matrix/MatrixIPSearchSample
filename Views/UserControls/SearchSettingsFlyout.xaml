@@ -1,0 +1,41 @@
+<UserControl x:Class="MatrixIPSearchTool.Views.UserControls.SearchSettingsFlyout"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Background="{DynamicResource HeaderBackground}"
+            BorderBrush="{DynamicResource BorderStrong}"
+            BorderThickness="1"
+            CornerRadius="4"
+            Width="320"
+            Padding="16">
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="4" BlurRadius="12" Opacity="0.5"/>
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock Text="SCAN SETTINGS" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,12"/>
+
+            <TextBlock Text="START IP" Style="{StaticResource FieldLabelStyle}"/>
+            <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                     Text="{Binding StartIp, UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,0,0,10"/>
+
+            <TextBlock Text="END IP" Style="{StaticResource FieldLabelStyle}"/>
+            <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                     Text="{Binding EndIp, UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,0,0,10"/>
+
+            <TextBlock Text="TIMEOUT (ms)" Style="{StaticResource FieldLabelStyle}"/>
+            <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                     Text="{Binding TimeoutMs, UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,0,0,10"/>
+
+            <CheckBox Style="{StaticResource DarkCheckBoxStyle}"
+                      IsChecked="{Binding ScanAllPorts}"
+                      Margin="0,0,0,4">
+                <TextBlock Text="Scan all ports" FontSize="12" Foreground="{DynamicResource TextPrimary}"/>
+            </CheckBox>
+
+            <TextBlock Text="Changes take effect on next Refresh."
+                       FontSize="10" Foreground="{DynamicResource TextMuted}" Margin="0,8,0,0"/>
+        </StackPanel>
+    </Border>
+</UserControl>
