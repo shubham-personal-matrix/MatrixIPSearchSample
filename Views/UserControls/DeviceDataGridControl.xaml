@@ -1,10 +1,11 @@
 <UserControl x:Class="MatrixIPSearchTool.Views.UserControls.DeviceDataGridControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <DataGrid x:Name="DeviceGrid"
-              ItemsSource="{Binding DevicesView}"
-              Style="{StaticResource DeviceDataGridStyle}"
-              SelectionChanged="DeviceGrid_SelectionChanged">
+    <Grid>
+        <DataGrid x:Name="DeviceGrid"
+                  ItemsSource="{Binding DevicesView}"
+                  Style="{StaticResource DeviceDataGridStyle}"
+                  SelectionChanged="DeviceGrid_SelectionChanged">
 
         <DataGrid.Columns>
 
@@ -100,5 +101,22 @@
             </DataGridTemplateColumn>
 
         </DataGrid.Columns>
-    </DataGrid>
+        </DataGrid>
+
+        <!-- Loading Overlay -->
+        <Grid Background="{DynamicResource AppBackground}"
+              Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Control Style="{StaticResource LoadingSpinnerStyle}" Margin="0,0,0,12"/>
+                <TextBlock Text="{Binding ScanStatusText}" FontSize="13"
+                           Foreground="{DynamicResource TextSecondary}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
 </UserControl>

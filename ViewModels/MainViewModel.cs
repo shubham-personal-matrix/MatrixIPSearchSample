@@ -180,8 +180,11 @@ namespace MatrixIPSearchTool.ViewModels
             try
             {
                 // Clear before scan so UI shows "scanning" empty state
-                Devices.Clear();
-                SelectedDevices.Clear();
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    Devices.Clear();
+                    SelectedDevices.Clear();
+                });
 
                 // onDeviceFound fires on a background thread → marshal to UI thread
                 void OnDeviceFound(MatrixIPSearchTool.Models.DeviceInfo d)
@@ -196,17 +199,16 @@ namespace MatrixIPSearchTool.ViewModels
                     });
                 }
 
-                var found = await _scanService.ScanAsync(CancellationToken.None, OnDeviceFound);
+                var found = await Task.Run(() => _scanService.ScanAsync(CancellationToken.None, OnDeviceFound));
 
                 // Final merge: add any that arrived after the callback race
-                Application.Current.Dispatcher.Invoke(() =>
+                await Application.Current.Dispatcher.InvokeAsync(() =>
                 {
                     foreach (var d in found)
                     {
                         if (!Devices.Any(x => x.IpAddress == d.IpAddress))
                             Devices.Add(d);
                     }
-                    foreach (var d in found) Devices.Add(d);
                 });
                 _toastService.Show($"Found {found.Count} device(s).", ToastType.Success);
             }

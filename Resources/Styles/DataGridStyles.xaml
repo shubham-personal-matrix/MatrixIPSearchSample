@@ -105,4 +105,39 @@
         </Setter>
     </Style>
 
+    <!-- Loading Spinner Style -->
+    <Style x:Key="LoadingSpinnerStyle" TargetType="Control">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <Grid Width="40" Height="40">
+                        <Ellipse Width="40" Height="40" Fill="Transparent" Stroke="{DynamicResource BorderNormal}" StrokeThickness="4"/>
+                        <Path Fill="Transparent" Stroke="{DynamicResource Accent}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                            <Path.Data>
+                                <PathGeometry>
+                                    <PathFigure StartPoint="20,0">
+                                        <ArcSegment Size="20,20" RotationAngle="0" IsLargeArc="False" SweepDirection="Clockwise" Point="40,20"/>
+                                    </PathFigure>
+                                </PathGeometry>
+                            </Path.Data>
+                            <Path.RenderTransform>
+                                <RotateTransform CenterX="20" CenterY="20" Angle="0"/>
+                            </Path.RenderTransform>
+                            <Path.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(RotateTransform.Angle)"
+                                                             From="0" To="360" Duration="0:0:1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Path.Triggers>
+                        </Path>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>
